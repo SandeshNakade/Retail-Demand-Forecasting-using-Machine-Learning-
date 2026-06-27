@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RetailAI — Demand Forecasting Platform</title>
+    <meta
+      name="description"
+      content="AI-Powered Retail Demand Forecasting System using Machine Learning"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <!-- ============ LANDING PAGE ============ -->
+    <div id="landing-page" class="landing">
+      <div class="landing-particles" id="particles-container"></div>
+      <nav class="landing-nav">
+        <div class="nav-logo"><span class="logo-icon">⚡</span> RetailAI</div>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#about-section">About</a>
+          <div class="theme-switcher-wrapper">
+            <button
+              class="theme-switcher-btn"
+              id="themeToggleBtnLanding"
+              onclick="toggleThemeMenu()"
+              title="Change Theme"
+            >
+              🎨
+            </button>
+            <div class="theme-menu" id="themeMenuLanding" style="display: none">
+              <button
+                class="theme-option"
+                data-theme="dark"
+                onclick="setTheme('dark')"
+              >
+                🌙 Dark
+              </button>
+              <button
+                class="theme-option"
+                data-theme="black"
+                onclick="setTheme('black')"
+              >
+                ⚫ Black
+              </button>
+              <button
+                class="theme-option"
+                data-theme="cream"
+                onclick="setTheme('cream')"
+              >
+                🍂 Cream
+              </button>
+              <button
+                class="theme-option"
+                data-theme="midnight"
+                onclick="setTheme('midnight')"
+              >
+                🌌 Midnight
+              </button>
+              <button
+                class="theme-option"
+                data-theme="purple"
+                onclick="setTheme('purple')"
+              >
+                💜 Purple
+              </button>
+              <button
+                class="theme-option"
+                data-theme="forest"
+                onclick="setTheme('forest')"
+              >
+                🌲 Forest
+              </button>
+              <button
+                class="theme-option"
+                data-theme="ocean"
+                onclick="setTheme('ocean')"
+              >
+                🌊 Ocean
+              </button>
+              <button
+                class="theme-option"
+                data-theme="retro"
+                onclick="setTheme('retro')"
+              >
+                💗 Retro
+              </button>
+              <button
+                class="theme-option"
+                data-theme="neon"
+                onclick="setTheme('neon')"
+              >
+                ⚡ Neon Cyber
+              </button>
+            </div>
+          </div>
+          <button class="btn-nav-launch" onclick="enterDashboard()">
+            Launch Dashboard →
+          </button>
+        </div>
+      </nav>
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-badge animate-fade-in">
+            🤖 Powered by Machine Learning
+          </div>
+          <h1 class="hero-title animate-fade-in-up">
+            AI-Powered Retail<br /><span class="gradient-text"
+              >Demand Forecasting</span
+            >
+          </h1>
+          <p class="hero-subtitle animate-fade-in-up delay-1">
+            Predict future demand, analyze trends, perform what-if analysis, and
+            optimize inventory decisions using cutting-edge Machine Learning
+            models.
+          </p>
+          <div class="hero-buttons animate-fade-in-up delay-2">
+            <button class="btn-primary btn-glow" onclick="enterDashboard()">
+              <span>🚀</span> Launch Dashboard
+            </button>
+            <button class="btn-secondary" onclick="scrollToFeatures()">
+              <span>📄</span> Explore Features
+            </button>
+          </div>
+          <div class="hero-stats animate-fade-in-up delay-3">
+            <div class="hero-stat">
+              <span class="hero-stat-value" id="hero-stat-1">4</span
+              ><span class="hero-stat-label">ML Models</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-value" id="hero-stat-2">10K+</span
+              ><span class="hero-stat-label">Data Points</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-value" id="hero-stat-3">95%+</span
+              ><span class="hero-stat-label">Accuracy</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-value" id="hero-stat-4">Real-time</span
+              ><span class="hero-stat-label">Predictions</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual animate-fade-in-right">
+          <div class="hero-chart-card glassmorphism">
+            <div class="hero-chart-header">
+              <span class="dot red"></span><span class="dot yellow"></span
+              ><span class="dot green"></span
+              ><span class="hero-chart-title">Live Forecast Preview</span>
+            </div>
+            <canvas id="heroChart" height="200"></canvas>
+          </div>
+          <div class="floating-card fc-1 glassmorphism animate-float">
+            <span>📈</span> Accuracy: 97.2%
+          </div>
+          <div class="floating-card fc-2 glassmorphism animate-float-delay">
+            <span>🚀</span> XGBoost Best
+          </div>
+          <div class="floating-card fc-3 glassmorphism animate-float-delay-2">
+            <span>📊</span> 10K Records
+          </div>
+        </div>
+      </section>
+      <section class="features-section" id="features">
+        <h2 class="section-title">
+          Powerful <span class="gradient-text">Features</span>
+        </h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Demand Forecasting</h3>
+            <p>
+              Predict future product demand using trained ML models on
+              historical retail data.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>What-If Analysis</h3>
+            <p>
+              Simulate pricing, discount, and seasonal scenarios to see demand
+              impact instantly.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🚨</div>
+            <h3>Smart Alerts</h3>
+            <p>
+              Detect unusual demand spikes, inventory risks, and market
+              anomalies automatically.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3>Dynamic Retraining</h3>
+            <p>
+              Retrain models with new data to keep predictions accurate and
+              up-to-date.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>Multi-Model AI</h3>
+            <p>
+              Compare Linear Regression, Decision Tree, Random Forest & XGBoost
+              performance.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Deep Analytics</h3>
+            <p>
+              Explore trends, correlations, and category-wise breakdowns with
+              interactive charts.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ MAIN APP ============ -->
+    <div id="main-app" class="app-container" style="display: none">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-logo">⚡</span>
+          <span class="sidebar-brand">RetailAI</span>
+          <button
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            onclick="toggleSidebar()"
+          >
+            ☰
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a
+            class="nav-item active"
+            data-page="dashboard"
+            onclick="navigateTo('dashboard')"
+            ><span class="nav-icon">🏠</span
+            ><span class="nav-text">Dashboard</span></a
+          >
+          <a
+            class="nav-item"
+            data-page="analytics"
+            onclick="navigateTo('analytics')"
+            ><span class="nav-icon">📊</span
+            ><span class="nav-text">Data Analysis</span></a
+          >
+          <a class="nav-item" data-page="models" onclick="navigateTo('models')"
+            ><span class="nav-icon">🤖</span
+            ><span class="nav-text">Model Comparison</span></a
+          >
+          <a
+            class="nav-item"
+            data-page="forecast"
+            onclick="navigateTo('forecast')"
+            ><span class="nav-icon">📈</span
+            ><span class="nav-text">Forecasting</span></a
+          >
+          <a class="nav-item" data-page="whatif" onclick="navigateTo('whatif')"
+            ><span class="nav-icon">🔍</span
+            ><span class="nav-text">What-If Analysis</span></a
+          >
+          <a class="nav-item" data-page="alerts" onclick="navigateTo('alerts')"
+            ><span class="nav-icon">🚨</span
+            ><span class="nav-text">Alerts Center</span></a
+          >
+          <a
+            class="nav-item"
+            data-page="retrain"
+            onclick="navigateTo('retrain')"
+            ><span class="nav-icon">🔄</span
+            ><span class="nav-text">Retraining</span></a
+          >
+          <a class="nav-item" data-page="upload" onclick="navigateTo('upload')"
+            ><span class="nav-icon">📂</span
+            ><span class="nav-text">Upload Data</span></a
+          >
+          <a class="nav-item" data-page="about" onclick="navigateTo('about')"
+            ><span class="nav-icon">ℹ️</span
+            ><span class="nav-text">About Project</span></a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <div class="status-indicator">
+            <span class="status-dot"></span> System Online
+          </div>
+          <button class="btn-back-landing" onclick="backToLanding()">
+            ← Back to Home
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="topbar">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+          <div class="topbar-title" id="topbarTitle">Dashboard Overview</div>
+          <div class="topbar-right">
+            <div class="theme-switcher-wrapper">
+              <button
+                class="theme-switcher-btn"
+                id="themeToggleBtn"
+                onclick="toggleThemeMenu()"
+                title="Change Theme"
+              >
+                🎨
+              </button>
+              <div class="theme-menu" id="themeMenu" style="display: none">
+                <button
+                  class="theme-option"
+                  data-theme="dark"
+                  onclick="setTheme('dark')"
+                >
+                  🌙 Dark
+                </button>
+                <button
+                  class="theme-option"
+                  data-theme="black"
+                  onclick="setTheme('black')"
+                >
+                  ⚫ Black
+                </button>
+                <button
+                  class="theme-option"
+                  data-theme="cream"
+                  onclick="setTheme('cream')"
+                >
+                  🍂 Cream
+                </button>
+                <button
+                  class="theme-option"
+                  data-theme="midnight"
+                  onclick="setTheme('midnight')"
+                >
+                  🌌 Midnight
+                </button>
+                <button
+                  class="theme-option"
+                  data-theme="purple"
+                  onclick="setTheme('purple')"
+                >
+                  💜 Purple
+                </button>
+                <button
+                  class="theme-option"
+                  data-theme="forest"
+                  onclick="setTheme('forest')"
+                >
+                  🌲 Forest
+                </button>
+                <button
+                  class="theme-option"
+                  data-theme="ocean"
+                  onclick="setTheme('ocean')"
+                >
+                  🌊 Ocean
+                </button>
+                <button
+                  class="theme-option"
+                  data-theme="retro"
+                  onclick="setTheme('retro')"
+                >
+                  💗 Retro
+                </button>
+                <button
+                  class="theme-option"
+                  data-theme="neon"
+                  onclick="setTheme('neon')"
+                >
+                  ⚡ Neon
+                </button>
+              </div>
+            </div>
+            <span class="topbar-time" id="currentTime"></span>
+            <div class="topbar-avatar">AI</div>
+          </div>
+        </header>
+
+        <!-- Page: Dashboard -->
+        <div class="page active" id="page-dashboard">
+          <div class="kpi-grid">
+            <div class="kpi-card kpi-1">
+              <div class="kpi-icon">💰</div>
+              <div class="kpi-content">
+                <div class="kpi-value" id="kpi-revenue">—</div>
+                <div class="kpi-label">Total Revenue</div>
+              </div>
+              <div class="kpi-sparkline"></div>
+            </div>
+            <div class="kpi-card kpi-2">
+              <div class="kpi-icon">📦</div>
+              <div class="kpi-content">
+                <div class="kpi-value" id="kpi-demand">—</div>
+                <div class="kpi-label">Avg Demand</div>
+              </div>
+            </div>
+            <div class="kpi-card kpi-3">
+              <div class="kpi-icon">🏆</div>
+              <div class="kpi-content">
+                <div class="kpi-value" id="kpi-model">—</div>
+                <div class="kpi-label">Best Model</div>
+              </div>
+            </div>
+            <div class="kpi-card kpi-4">
+              <div class="kpi-icon">🚨</div>
+              <div class="kpi-content">
+                <div class="kpi-value" id="kpi-alerts">—</div>
+                <div class="kpi-label">Active Alerts</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-card large">
+              <div class="chart-header"><h3>📈 Monthly Sales Trend</h3></div>
+              <canvas id="monthlyTrendChart"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h3>🍩 Category Distribution</h3></div>
+              <canvas id="categoryPieChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-card">
+              <div class="chart-header"><h3>🌍 Regional Demand</h3></div>
+              <canvas id="regionalBarChart"></canvas>
+            </div>
+            <div class="alert-preview-card">
+              <div class="chart-header"><h3>🚨 Recent Alerts</h3></div>
+              <div id="dashAlerts" class="alert-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page: Analytics (EDA) -->
+        <div class="page" id="page-analytics">
+          <div class="page-header">
+            <h2>📊 Deep Data Analysis</h2>
+            <p>Uncover hidden patterns and relationships in your retail data</p>
+          </div>
+          <div class="chart-row">
+            <div class="chart-card">
+              <div class="chart-header"><h3>📈 Monthly Sales Trend</h3></div>
+              <canvas id="edaMonthlyChart"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h3>🏷️ Category Volume</h3></div>
+              <canvas id="edaCategoryChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3>💸 Discount Impact on Demand</h3>
+              </div>
+              <canvas id="edaDiscountChart"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h3>💰 Price vs Demand</h3></div>
+              <canvas id="edaPriceChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-card large">
+              <div class="chart-header"><h3>🔥 Correlation Heatmap</h3></div>
+              <canvas id="edaHeatmapChart"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h3>🌍 Regional Analysis</h3></div>
+              <canvas id="edaRegionalChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-card">
+              <div class="chart-header"><h3>👥 Segment Analysis</h3></div>
+              <canvas id="edaSegmentChart"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h3>📅 Yearly Trend</h3></div>
+              <canvas id="edaYearlyChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page: Model Comparison -->
+        <div class="page" id="page-models">
+          <div class="page-header">
+            <h2>🤖 Multi-Model AI Engine</h2>
+            <p>Performance comparison of all trained machine learning models</p>
+          </div>
+          <div class="best-model-banner" id="bestModelBanner"></div>
+          <div class="model-table-container">
+            <table class="model-table" id="modelTable">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>R² Score</th>
+                  <th>MAE</th>
+                  <th>RMSE</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="modelTableBody"></tbody>
+            </table>
+          </div>
+          <div class="chart-row">
+            <div class="chart-card">
+              <div class="chart-header"><h3>🎯 R² Accuracy Comparison</h3></div>
+              <canvas id="modelR2Chart"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3>📉 Error Metrics Comparison</h3>
+              </div>
+              <canvas id="modelErrorChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page: Forecasting -->
+        <div class="page" id="page-forecast">
+          <div class="page-header">
+            <h2>📈 Demand Forecasting</h2>
+            <p>Predict future demand using the best-performing ML model</p>
+          </div>
+          <div class="forecast-layout">
+            <div class="forecast-inputs glassmorphism-dark">
+              <h3>🎛️ Input Parameters</h3>
+              <div class="input-group">
+                <label>Category</label
+                ><select id="f-category"></select>
+              </div>
+              <div class="input-group">
+                <label>Sub-Category</label
+                ><select id="f-subcategory"></select>
+              </div>
+              <div class="input-group">
+                <label>Region</label
+                ><select id="f-region"></select>
+              </div>
+              <div class="input-group">
+                <label>Segment</label
+                ><select id="f-segment"></select>
+              </div>
+              <div class="input-group">
+                <label>Month</label
+                ><input
+                  type="range"
+                  id="f-month"
+                  min="1"
+                  max="12"
+                  value="6"
+                /><span class="range-val" id="f-month-val">6</span>
+              </div>
+              <div class="input-group">
+                <label>Year</label
+                ><select id="f-year">
+                  <option>2024</option>
+                  <option>2025</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label>Price ($)</label
+                ><input type="number" id="f-price" value="100" step="10" />
+              </div>
+              <div class="input-group">
+                <label>Discount</label
+                ><input
+                  type="range"
+                  id="f-discount"
+                  min="0"
+                  max="0.4"
+                  step="0.05"
+                  value="0.1"
+                /><span class="range-val" id="f-discount-val">0.10</span>
+              </div>
+              <div class="input-group">
+                <label>Last Month Volume</label
+                ><input type="number" id="f-lag" value="50" />
+              </div>
+              <div class="input-group">
+                <label>Market Trend Index</label
+                ><input type="number" id="f-rolling" value="55" />
+              </div>
+              <button
+                class="btn-primary btn-glow btn-full"
+                onclick="runForecast()"
+              >
+                🚀 Run Prediction
+              </button>
+            </div>
+            <div class="forecast-output">
+              <div
+                class="forecast-result-card glassmorphism-dark"
+                id="forecastResult"
+                style="display: none"
+              >
+                <div class="forecast-demand-display">
+                  <div class="forecast-label">Predicted Demand</div>
+                  <div class="forecast-value" id="forecastValue">—</div>
+                  <div class="forecast-unit">Units / Month</div>
+                </div>
+                <div class="forecast-meta-row">
+                  <div class="forecast-meta">
+                    <span class="meta-label">Confidence</span>
+                    <div class="confidence-bar">
+                      <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                    <span class="meta-value" id="confidenceVal">—</span>
+                  </div>
+                  <div class="forecast-meta">
+                    <span class="meta-label">Trend</span
+                    ><span class="meta-value" id="trendVal">—</span>
+                  </div>
+                  <div class="forecast-meta">
+                    <span class="meta-label">Category Avg</span
+                    ><span class="meta-value" id="catAvgVal">—</span>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="gauge-container"
+                id="gaugeContainer"
+                style="display: none"
+              >
+                <canvas id="gaugeChart" height="200"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page: What-If -->
+        <div class="page" id="page-whatif">
+          <div class="page-header">
+            <h2>🔍 What-If Scenario Simulator</h2>
+            <p>
+              Simulate different business scenarios and see demand impact in
+              real-time
+            </p>
+          </div>
+          <div class="whatif-layout">
+            <div class="whatif-controls glassmorphism-dark">
+              <h3>🎛️ Scenario Controls</h3>
+              <div class="input-group">
+                <label>Category</label
+                ><select id="wi-category"></select>
+              </div>
+              <div class="input-group">
+                <label>Sub-Category</label
+                ><select id="wi-subcategory"></select>
+              </div>
+              <div class="input-group">
+                <label>Region</label
+                ><select id="wi-region"></select>
+              </div>
+              <div class="input-group">
+                <label>Segment</label
+                ><select id="wi-segment"></select>
+              </div>
+              <div class="input-group">
+                <label>Price ($): <strong id="wi-price-val">100</strong></label
+                ><input
+                  type="range"
+                  id="wi-price"
+                  min="10"
+                  max="650"
+                  value="100"
+                  step="10"
+                />
+              </div>
+              <div class="input-group">
+                <label
+                  >Discount: <strong id="wi-discount-val">10%</strong></label
+                ><input
+                  type="range"
+                  id="wi-discount"
+                  min="0"
+                  max="0.4"
+                  step="0.05"
+                  value="0.1"
+                />
+              </div>
+              <div class="input-group">
+                <label>Month: <strong id="wi-month-val">6</strong></label
+                ><input type="range" id="wi-month" min="1" max="12" value="6" />
+              </div>
+              <button
+                class="btn-primary btn-glow btn-full"
+                onclick="runWhatIf()"
+              >
+                🔍 Run Simulation
+              </button>
+            </div>
+            <div class="whatif-results">
+              <div
+                class="whatif-demand-card glassmorphism-dark"
+                id="whatifDemandCard"
+                style="display: none"
+              >
+                <div class="whatif-comparison">
+                  <div class="whatif-col">
+                    <span class="whatif-label">Base Demand</span
+                    ><span class="whatif-val" id="wiBaseDemand">—</span>
+                  </div>
+                  <div class="whatif-arrow">→</div>
+                  <div class="whatif-col highlight">
+                    <span class="whatif-label">Simulated</span
+                    ><span class="whatif-val" id="wiSimDemand">—</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-row">
+                <div class="chart-card">
+                  <div class="chart-header"><h3>💰 Price Sensitivity</h3></div>
+                  <canvas id="wiPriceChart"></canvas>
+                </div>
+                <div class="chart-card">
+                  <div class="chart-header"><h3>🏷️ Discount Impact</h3></div>
+                  <canvas id="wiDiscountChart"></canvas>
+                </div>
+              </div>
+              <div class="chart-row">
+                <div class="chart-card full-width">
+                  <div class="chart-header">
+                    <h3>📅 Seasonal Demand Pattern</h3>
+                  </div>
+                  <canvas id="wiMonthChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page: Alerts -->
+        <div class="page" id="page-alerts">
+          <div class="page-header">
+            <h2>🚨 Intelligent Alert Center</h2>
+            <p>Automated anomaly detection and demand spike monitoring</p>
+          </div>
+          <div class="alerts-summary" id="alertsSummary"></div>
+          <div class="alerts-grid" id="alertsGrid"></div>
+        </div>
+
+        <!-- Page: Retrain -->
+        <div class="page" id="page-retrain">
+          <div class="page-header">
+            <h2>🔄 Dynamic Retraining Module</h2>
+            <p>Monitor model health and trigger retraining pipelines</p>
+          </div>
+          <div class="retrain-layout">
+            <div class="monitor-section">
+              <h3>📊 Model Health Monitor</h3>
+              <div id="monitorCards" class="monitor-grid"></div>
+            </div>
+            <div class="retrain-actions glassmorphism-dark">
+              <h3>🔄 Retraining Controls</h3>
+              <p>
+                Retrain all models with the latest dataset to ensure predictions
+                stay accurate.
+              </p>
+              <button
+                class="btn-primary btn-glow btn-full"
+                id="retrainBtn"
+                onclick="retrainModels()"
+              >
+                🔄 Retrain All Models
+              </button>
+              <div
+                id="retrainResult"
+                class="retrain-result"
+                style="display: none"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page: Upload -->
+        <div class="page" id="page-upload">
+          <div class="page-header">
+            <h2>📂 Data Upload Center</h2>
+            <p>Upload new retail datasets in CSV format</p>
+          </div>
+          <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon">📁</div>
+            <h3>Drag & Drop your CSV file here</h3>
+            <p>or click to browse</p>
+            <input
+              type="file"
+              id="fileInput"
+              accept=".csv"
+              style="display: none"
+            />
+            <button
+              class="btn-secondary"
+              onclick="document.getElementById('fileInput').click()"
+            >
+              Browse Files
+            </button>
+          </div>
+          <div
+            class="upload-preview"
+            id="uploadPreview"
+            style="display: none"
+          ></div>
+          <div class="current-data-section">
+            <h3>📋 Current Dataset Preview</h3>
+            <div id="currentDataPreview"></div>
+          </div>
+        </div>
+
+        <!-- Page: About -->
+        <div class="page" id="page-about">
+          <div class="page-header">
+            <h2>ℹ️ About This Project</h2>
+            <p>AI-Powered Retail Demand Forecasting System</p>
+          </div>
+          <div class="about-grid">
+            <div class="about-card">
+              <div class="about-icon">🎯</div>
+              <h3>Project Overview</h3>
+              <p>
+                An end-to-end machine learning system for retail demand
+                forecasting. The platform ingests historical sales data, trains
+                multiple ML models, and provides actionable business
+                intelligence through an interactive dashboard.
+              </p>
+            </div>
+            <div class="about-card">
+              <div class="about-icon">🧠</div>
+              <h3>ML Models Used</h3>
+              <ul>
+                <li>Linear Regression — Baseline model</li>
+                <li>Decision Tree — Non-linear patterns</li>
+                <li>Random Forest — Ensemble learning</li>
+                <li>XGBoost — Gradient boosting (Best)</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <div class="about-icon">🛠️</div>
+              <h3>Technologies</h3>
+              <ul>
+                <li>Python, Flask — Backend</li>
+                <li>Scikit-learn, XGBoost — ML</li>
+                <li>Chart.js — Visualization</li>
+                <li>HTML/CSS/JS — Frontend</li>
+                <li>Pandas, NumPy — Data Processing</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <div class="about-icon">📌</div>
+              <h3>Key Features</h3>
+              <ul>
+                <li>Multi-model comparison & selection</li>
+                <li>What-If scenario analysis</li>
+                <li>Intelligent alert system</li>
+                <li>Dynamic model retraining</li>
+                <li>Data upload & validation</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <div class="about-icon">📊</div>
+              <h3>Dataset</h3>
+              <p>
+                10,000 retail transaction records across 3 categories, 9
+                sub-categories, 4 regions, and 3 customer segments spanning
+                2022-2024.
+              </p>
+            </div>
+            <div class="about-card">
+              <div class="about-icon">🎓</div>
+              <h3>Research Contribution</h3>
+              <p>
+                Demonstrates practical application of ensemble ML methods in
+                retail demand prediction with automated model monitoring and
+                retraining capabilities.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="/static/js/core.js"></script>
+    <script src="/static/js/pages.js"></script>
+  </body>
+</html>
